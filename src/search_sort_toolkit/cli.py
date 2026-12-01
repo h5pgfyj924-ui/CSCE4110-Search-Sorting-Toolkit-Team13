@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from .datasets import PATTERNS, benchmark_sorts, make_dataset
 from .searching import binary_search, linear_search
 from .sorting import SORTS, merge_sort
-from .validation import parse_nonnegative_int, run_correctness_checks
+from .validation import parse_nonnegative_int, run_correctness_checks, sort_is_correct
 
 
 def _preview(values: Sequence[int], limit: int = 12) -> str:
@@ -22,8 +22,8 @@ def _print_sort_table(values: list[int]) -> None:
     print("-" * 59)
     for stats, output in results:
         print(f"{stats.algorithm:<16}{stats.comparisons:>12,}{stats.swaps:>13,}{stats.moves:>15,}")
-        if not all(output[index - 1] <= output[index] for index in range(1, len(output))):
-            raise RuntimeError(f"{stats.algorithm} produced an unsorted result")
+        if not sort_is_correct(values, output):
+            raise RuntimeError(f"{stats.algorithm} failed validation: output must be sorted and preserve every input value")
     if results:
         print(f"\nSorted output preview: {_preview(results[0][1])}")
     print("All algorithms received independent copies of the same input.")
@@ -63,7 +63,7 @@ def run_benchmark(sizes: list[int], pattern: str, seed: int) -> None:
     for size in sizes:
         values = make_dataset(size, pattern, seed)
         for stats, output in benchmark_sorts(values):
-            if any(output[index - 1] > output[index] for index in range(1, len(output))):
+            if not sort_is_correct(values, output):
                 raise RuntimeError(f"{stats.algorithm} failed validation at n={size}")
             print(f"{size:<8}{stats.algorithm:<19}{stats.comparisons:>13,}{stats.swaps:>13,}{stats.moves:>14,}")
 
@@ -114,22 +114,28 @@ def run_menu() -> None:
             print("Invalid menu choice. Enter 1, 2, 3, or 4.")
 
 
+def _nonnegative_argument(raw: str) -> int:
+    """Use the same size validation for interactive and command-line inputs."""
+    try:
+        return parse_nonnegative_int(raw, "size")
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(str(exc)) from exc
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Compare search and sorting algorithms.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--demo", action="store_true", help="run a repeatable end-to-end demonstration")
     mode.add_argument("--benchmark", action="store_true", help="print operation counts for selected sizes")
     mode.add_argument("--check", action="store_true", help="run built-in correctness checks")
-    parser.add_argument("--size", type=int, default=100, help="number of values for a demo")
-    parser.add_argument("--sizes", nargs="+", type=int, default=[100, 1000, 10000], help="sizes for a benchmark")
+    parser.add_argument("--size", type=_nonnegative_argument, default=100, help="number of values for a demo")
+    parser.add_argument("--sizes", nargs="+", type=_nonnegative_argument, default=[100, 1000, 10000], help="sizes for a benchmark")
     parser.add_argument("--pattern", choices=PATTERNS, default="random")
     parser.add_argument("--seed", type=int, default=4110)
     parser.add_argument("--target", type=int, default=-1)
     args = parser.parse_args(argv)
 
     if args.demo:
-        if args.size < 0:
-            parser.error("--size must be nonnegative")
         run_demo(args.size, args.pattern, args.seed, args.target)
     elif args.benchmark:
         run_benchmark(args.sizes, args.pattern, args.seed)

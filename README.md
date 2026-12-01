@@ -2,7 +2,7 @@
 
 **CSCE 4110 Algorithms · Team 13 · Fall 2026**
 
-**Team members:** Anirudh Boosa and Saahib Gheewala
+**Team members:** [Anirudh Boosa (@anirudh763)](https://github.com/anirudh763) and [Saahib Gheewala (@h5pgfyj924-ui)](https://github.com/h5pgfyj924-ui)
 
 ## Project summary
 
@@ -42,6 +42,7 @@ src/search_sort_toolkit/
   sorting.py
   validation.py
 tests/test_toolkit.py
+tests/test_cli.py
 scripts/export_results.py
 data/*.csv
 ```
@@ -57,7 +58,7 @@ data/*.csv
 python3 main.py
 ```
 
-The menu lets the user compare sorts, compare searches, run correctness checks, or exit. Dataset sizes must be nonnegative integers. Binary Search runs on the sorted dataset; if the selected input is not sorted, the CLI sorts a copy first and reports that preprocessing is excluded from search counts.
+The menu lets the user compare sorts, compare searches, run correctness checks, or exit. Dataset sizes must be nonnegative integers, including zero. Invalid command-line sizes produce a usage error and exit status 2. The demo and benchmark validate both sorted order and preservation of every input value. Binary Search runs on the sorted dataset; if the selected input is not sorted, the CLI sorts a copy first and reports that preprocessing is excluded from search counts.
 
 ## Example usage
 
@@ -108,4 +109,9 @@ On the seeded random inputs, Merge Sort and Quick Sort used far fewer key compar
 
 ## Final submission links
 
-Add the public GitHub repository link and the public video link to the Canvas submission text. The video must be accessible without signing in. The report PDF is provided separately with the project files.
+- [Public repository](https://github.com/h5pgfyj924-ui/CSCE4110-Search-Sorting-Toolkit-Team13)
+- [Final report PDF](docs/CSCE4110_Final_Report_Team13.pdf)
+- [Word-for-word recording script](DEMO_SCRIPT.md)
+- [Canvas submission checklist](SUBMISSION_CHECKLIST.md)
+
+The demonstration video still needs to be recorded and uploaded. Add its publicly accessible link to the Canvas submission. The automated suite currently contains 10 tests, and the built-in correctness suite contains 53 checks.
