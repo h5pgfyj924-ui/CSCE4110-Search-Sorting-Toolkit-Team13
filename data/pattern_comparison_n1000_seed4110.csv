@@ -1,0 +1,16 @@
+n,pattern,seed,algorithm,comparisons,swaps,moves
+1000,sorted,4110,Bubble Sort,999,0,0
+1000,sorted,4110,Selection Sort,499500,0,0
+1000,sorted,4110,Insertion Sort,999,0,0
+1000,sorted,4110,Merge Sort,5052,0,10000
+1000,sorted,4110,Quick Sort,499500,0,0
+1000,reverse,4110,Bubble Sort,499500,499500,1498500
+1000,reverse,4110,Selection Sort,499500,500,1500
+1000,reverse,4110,Insertion Sort,499500,0,500499
+1000,reverse,4110,Merge Sort,4932,0,10000
+1000,reverse,4110,Quick Sort,499500,500,1500
+1000,random,4110,Bubble Sort,499269,263293,789879
+1000,random,4110,Selection Sort,499500,985,2955
+1000,random,4110,Insertion Sort,264287,0,264281
+1000,random,4110,Merge Sort,8737,0,10000
+1000,random,4110,Quick Sort,10532,4521,13563

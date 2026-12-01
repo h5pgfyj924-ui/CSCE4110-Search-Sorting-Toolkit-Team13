@@ -1,0 +1,11 @@
+n,scenario,target,algorithm,index,comparisons
+10000,first value,0,Linear Search,0,1
+10000,first value,0,Binary Search,0,13
+10000,middle value,5000,Linear Search,5000,5001
+10000,middle value,5000,Binary Search,5000,13
+10000,last value,9999,Linear Search,9999,10000
+10000,last value,9999,Binary Search,9999,14
+10000,absent below range,-1,Linear Search,,10000
+10000,absent below range,-1,Binary Search,,13
+10000,absent above range,10000,Linear Search,,10000
+10000,absent above range,10000,Binary Search,,14
